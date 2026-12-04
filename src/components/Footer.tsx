@@ -63,7 +63,7 @@ export function Footer() {
   );
 }
 
-async function Year() {
-  "use cache";
+// Rendered at build time (static export).
+function Year() {
   return <>{new Date().getFullYear()}</>;
 }

@@ -27,14 +27,16 @@ Commercially sensitive figures from the internal documents (tariffs, IRR, debt/e
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build && npm start
+npm run build    # static site in out/
 npm run lint
 ```
 
-## Deploy
-
-Deploy on Vercel (zero config) or any Node host (`npm run build && npm start`). Point `ollessosenergy.com` DNS at the host.
-
 ## Contact forms
 
-The forms open the visitor's email app with a pre-filled message (`mailto:`). To receive submissions server-side, add a Route Handler or Server Action that uses an email/CRM provider, then point `ContactForm` at it.
+The forms open the visitor's email app with a pre-filled message (`mailto:`). To store submissions instead, connect a form service (e.g. Formspree, Basin) or move to a server host and add an API route.
+
+## Deployment (GitHub Pages)
+
+The site is a static export (`output: "export"` → `out/`). `.github/workflows/deploy.yml` builds and publishes it to GitHub Pages on every push to `main` (or manually via *Run workflow*). It reads the Pages base path automatically, so the same build works at `https://<owner>.github.io/ollessosenergy.com/` and, once configured, at the custom domain.
+
+**Custom domain:** in *Settings → Pages* set `ollessosenergy.com`, then at your DNS provider add `A` records for `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` and a `CNAME` for `www` pointing to `<owner>.github.io`. Enable *Enforce HTTPS* once the certificate is issued.

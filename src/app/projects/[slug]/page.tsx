@@ -6,6 +6,8 @@ import { CtaBand } from "@/components/ui";
 import { ProjectCard } from "@/components/ProjectCard";
 import { pipeline, programme, projects } from "@/lib/content";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
